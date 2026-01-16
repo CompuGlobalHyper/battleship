@@ -18,13 +18,6 @@ test('Gameboard has a grid', () => {
     expect(gameboard.grid[0][0].hasShip).toBeFalsy()
 })
 
-test('There are ships available to place in gameboard', () => {
-    const gameboard = new Gameboard(2)
-    const fakeShip = new Ship(2)
-    gameboard.createShip(2)
-    expect(gameboard.shipOptions[0]).toStrictEqual(fakeShip)
-})
-
 test('A vertical 2 length ship was placed on gameboard location: (0, 1)', () => {
     const gameboard = new Gameboard(2)
     gameboard.createShip(2)
@@ -108,4 +101,20 @@ test('All ships on gameboard are sunk', () => {
     gameboard.recieveAttack(0, 1)
     gameboard.recieveAttack(1, 1)
     expect(gameboard.gameOver()).toBe(true)
+})
+
+test('A standard 10x10 gameboard is initialized with unique ships ordered and ready to place', () => {
+    const gameboard = new Gameboard(10)
+    gameboard.init()
+    const uuid = gameboard.shipOptions[0].uuid
+
+    expect(gameboard.shipOptions[gameboard.shipOptions.length - 1].shipLength).toBe(1)
+    expect(gameboard.shipOptions.length).toBe(10)
+    expect(gameboard.findShip(uuid)).toBe(true)
+})
+
+test('Place a 10 ships randomly on a 10x10 grid', () => {
+    const gameboard = new Gameboard(10)
+    gameboard.init()
+    expect(gameboard.randomPlacement()).toBe(true)
 })

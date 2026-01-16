@@ -2,7 +2,7 @@ const Ship = require('./ship.js')
 
 test('Make 3 length ship', () => {
     const ship = new Ship(3)
-    expect(ship.length).toBe(3)
+    expect(ship.shipLength).toBe(3)
 })
 
 test('Ship takes one damage', () => {

@@ -1,54 +1,157 @@
-/* 1. Use a more-intuitive box-sizing model */
-*, *::before, *::after {
-  box-sizing: border-box;
+:root {
+  --piece-color: rgb(179, 216, 252);
+  --piece-border: rgb(44, 141, 231);
+  --highlight-color: rgb(196, 250, 218);
+  --highlight-border: rgb(36, 224, 111);
+  --chosen-color: rgb(233, 233, 233);
+  --chosen-border: rgb(162, 162, 162);
+
+  --large: 64px;
+  --medium: 32px;
+  --small: 16px;
 }
 
-/* 2. Remove default margin */
-* {
-  margin: 0;
+/* Main */
+
+main {
+  margin: 0 5vw
 }
 
-/* 3. Enable keyword animations */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    interpolate-size: allow-keywords;
-  }
+.text-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 auto
 }
 
-body {
-  /* 4. Add accessible line-height */
-  line-height: 1.5;
-  /* 5. Improve text rendering */
-  -webkit-font-smoothing: antialiased;
+/* Text */
+
+.text {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
-/* 6. Improve media defaults */
-img, picture, video, canvas, svg {
-  display: block;
-  max-width: 100%;
+.large {
+  font-size: var(--large);
 }
 
-/* 7. Inherit fonts for form controls */
-input, button, textarea, select {
-  font: inherit;
+.medium {
+  font-size: var(--medium);
 }
 
-/* 8. Avoid text overflows */
-p, h1, h2, h3, h4, h5, h6 {
-  overflow-wrap: break-word;
+.small {
+  font-size: var(--small);
 }
 
-/* 9. Improve line wrapping */
-p {
-  text-wrap: pretty;
-}
-h1, h2, h3, h4, h5, h6 {
-  text-wrap: balance;
+.bold {
+  font-weight: bold;
 }
 
-/*
-  10. Create a root stacking context
-*/
-#root, #__next {
-  isolation: isolate;
+/* Boards */
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 auto;
+}
+.board {
+  border: 1px solid black;
+  height: 385px;
+  width: 385px
+}
+.player-grid-container {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  grid-template-rows: repeat(11, 1fr);
+  gap: 1px;
+  background-color: black;
+}
+.comp-grid-container {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  grid-template-rows: repeat(11, 1fr);
+  gap: 1px;
+  background-color: grey;
+}
+/*.spy {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  grid-template-rows: repeat(11, 1fr);
+  gap: 1px;
+  background-color: grey;
+}*/
+.cell {
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ship {
+  background-color: var(--piece-color);
+  border: 1px solid var(--piece-border);
+}
+
+.hide.ship {
+  background-color: white;
+  border: none;
+}
+
+.hit-miss {
+  background-color: orange;
+}
+
+.hit {
+  background-color: red;
+}
+
+/* Pieces */
+.piece-container {
+  margin: 40px 0 40px 20px;
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  gap: 20px
+
+}
+.four {
+  width: 136px;
+  height: 34px;
+  background-color: var(--piece-color);
+  border: 2px solid var(--piece-border);
+}
+.three {
+  width: 102px;
+  height: 34px;
+  background-color: var(--piece-color);
+  border: 2px solid var(--piece-border);
+}
+.two {
+  width: 68px;
+  height: 34px;
+  background-color: var(--piece-color);
+  border: 2px solid var(--piece-border);
+}
+.one {
+  width: 34px;
+  height: 34px;
+  background-color: var(--piece-color);
+  border: 2px solid var(--piece-border);
+}
+
+.piece.active {
+  background-color: var(--highlight-color);
+  border: 2px dotted var(--highlight-border);
+}
+
+.piece.chose {
+  background-color: var(--chosen-color);
+  border: 2px solid var(--chosen-border);
+}
+
+/* Buttons */
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 60px 0;
+  gap:100px;
 }
